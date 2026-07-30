@@ -21,7 +21,7 @@
     "@vueuse/core": "^14.0.0",
     "eslint": "^9.38.0",
     "gsap": "^3.13.0",
-    "nuxt": "^4.2.0",
+    "nuxt": "^4.5.1",
     "nuxt-icons": "4.0.0",
     "vue": "^3.5.14",
     "vue-router": "^4.5.1"
@@ -41,8 +41,7 @@
     "stylelint-config-standard-scss": "^16.0.0",
     "stylelint-order": "^7.0.0",
     "stylelint-scss": "^6.12.1",
-    "typescript": "^5.9.3",
-    "vite-plugin-eslint2": "^5.0.4"
+    "typescript": "^5.9.3"
   },
   "packageManager": "yarn@1.22.19+sha1.4ba7fc5c6e704fce2066ecbfb0b0d8976fe62447"
 }
