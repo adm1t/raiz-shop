@@ -4,6 +4,7 @@ import 'swiper/css'
 import 'swiper/css/navigation'
 import { BREAKPOINT_DESKTOP_MIN } from '~/common/variables'
 import type { SwiperOptions } from 'swiper/types'
+import { getFullImageUrl } from '~/common/utils'
 
 const props = defineProps<{
   images: string[]
@@ -34,7 +35,7 @@ const breakpointsConfig: SwiperOptions['breakpoints'] = {
         class="product-gallery__slide"
       >
         <img
-          :src="image"
+          :src="getFullImageUrl(image)"
           :alt="`Фото ${index + 1}`"
           class="product-gallery__image"
         >

@@ -27,9 +27,9 @@ const product = {
   sizes: ['xs', 'm', 'l', 'xl', 'xxl'],
   defaultSize: 'l',
   images: [
-    '/images/product-page/product-1.png',
-    '/images/product-page/product-2.png',
-    '/images/product-page/product-3.png',
+    '/images/product-page/product-1.webp',
+    '/images/product-page/product-2.webp',
+    '/images/product-page/product-3.webp',
   ],
 }
 
