@@ -1,3 +1,4 @@
 import { useScreen } from './useScreen'
+import { useScrollPin } from './useScrollPin'
 
-export { useScreen }
+export { useScreen, useScrollPin }

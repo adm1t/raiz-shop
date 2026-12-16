@@ -8,6 +8,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   app: {
     baseURL: process.env.NUXT_APP_BASE_URL || '/',
+    pageTransition: { name: 'page', mode: 'out-in' },
   },
   css: ['~/assets/scss/shared/index.scss', '~/assets/scss/vendors/index.scss'],
   runtimeConfig: {

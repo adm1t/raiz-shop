@@ -14,6 +14,12 @@ const smoother = ref()
 const { $ScrollSmoother, $ScrollTrigger } = useNuxtApp()
 
 onMounted(() => {
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual'
+  }
+
+  window.scrollTo(0, 0)
+
   smoother.value = $ScrollSmoother.create({
     smooth: 1,
   })
@@ -21,6 +27,10 @@ onMounted(() => {
   useNuxtApp().hook('content:resize', () => {
     $ScrollTrigger.refresh()
   })
+})
+
+useNuxtApp().hook('page:finish', () => {
+  smoother.value?.scrollTo(0, 'top', false)
 })
 
 watch(isScrollLocked, (newValue) => {
@@ -80,6 +90,21 @@ watch(isScrollLocked, (newValue) => {
 
     &__main {
       flex-grow: 1;
+      padding-bottom: rem(72);
+
+      @include media-mobile {
+        padding-bottom: rem(48);
+      }
     }
+  }
+
+  .page-enter-active,
+  .page-leave-active {
+    transition: opacity .4s ease-out;
+  }
+
+  .page-enter-from,
+  .page-leave-to {
+    opacity: 0;
   }
 </style>

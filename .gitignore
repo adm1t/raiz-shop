@@ -1,0 +1,3 @@
+# GigaCode config (contains secrets)
+.gigacode_vsc/gigacode.json
+.gigacode_vsc/gigacode.jsonc

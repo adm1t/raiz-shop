@@ -43,3 +43,9 @@ body {
   background-color: $color-white;
   color: $color-main;
 }
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

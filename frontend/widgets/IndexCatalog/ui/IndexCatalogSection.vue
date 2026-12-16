@@ -1,38 +1,19 @@
 <script setup lang="ts">
-import { BREAKPOINT_DESKTOP_MIN } from '~/common/variables'
 import type { IndexCatalogSidebarProps } from '../types'
 import IndexCatalogSidebar from './IndexCatalogSidebar.vue'
 import { ProductCard } from '~/widgets/ProductCard'
 import { CatalogBanner } from '~/widgets/CatalogBanner'
+import { useScrollPin } from '~/common/composables'
 
 defineProps<{
   sidebar: IndexCatalogSidebarProps
   hasBanner?: boolean
 }>()
 
-const { $gsap, $ScrollTrigger } = useNuxtApp()
-
 const rootElement = useTemplateRef('rootElement')
 const sidebarElement = useTemplateRef('sidebarElement')
 
-const scrollTriggerInstance = ref()
-
-onMounted(() => {
-  const mm = $gsap.matchMedia()
-
-  mm.add(`(min-width: ${BREAKPOINT_DESKTOP_MIN}px)`, () => {
-    scrollTriggerInstance.value = $ScrollTrigger.create({
-      trigger: rootElement.value,
-      start: 'top top',
-      end: () => `bottom ${sidebarElement.value?.scrollHeight}`,
-      pin: sidebarElement.value,
-    })
-  })
-})
-
-onUnmounted(() => {
-  scrollTriggerInstance.value.kill()
-})
+useScrollPin(rootElement, sidebarElement)
 </script>
 
 <template>
@@ -62,7 +43,7 @@ onUnmounted(() => {
           :images="['/images/product-01.webp', '/images/product-02.webp', '/images/product-03.webp']"
           name="штаны 010"
           :price="33000"
-          link="/"
+          link="/product/1"
         />
       </div>
       <div class="index-catalog-section__grid-item">
@@ -70,7 +51,7 @@ onUnmounted(() => {
           :images="['/images/product-02.webp', '/images/product-01.webp', '/images/product-02.webp', '/images/product-03.webp']"
           name="штаны 010"
           :price="33000"
-          link="/"
+          link="/product/1"
         />
       </div>
       <div class="index-catalog-section__grid-item">
@@ -78,7 +59,7 @@ onUnmounted(() => {
           :images="['/images/product-03.webp', '/images/product-02.webp', '/images/product-01.webp', '/images/product-02.webp', '/images/product-03.webp']"
           name="штаны 010"
           :price="33000"
-          link="/"
+          link="/product/1"
         />
       </div>
       <div class="index-catalog-section__grid-item">
@@ -86,7 +67,7 @@ onUnmounted(() => {
           :images="['/images/product-02.webp', '/images/product-01.webp', '/images/product-02.webp', '/images/product-03.webp']"
           name="штаны 010"
           :price="33000"
-          link="/"
+          link="/product/1"
         />
       </div>
       <div class="index-catalog-section__grid-item">
@@ -94,7 +75,7 @@ onUnmounted(() => {
           :images="['/images/product-03.webp', '/images/product-02.webp', '/images/product-01.webp', '/images/product-02.webp', '/images/product-03.webp']"
           name="штаны 010"
           :price="33000"
-          link="/"
+          link="/product/1"
         />
       </div>
       <div class="index-catalog-section__grid-item">
@@ -102,7 +83,7 @@ onUnmounted(() => {
           :images="['/images/product-01.webp', '/images/product-02.webp', '/images/product-03.webp']"
           name="штаны 010"
           :price="33000"
-          link="/"
+          link="/product/1"
         />
       </div>
       <div class="index-catalog-section__grid-item">
@@ -110,7 +91,7 @@ onUnmounted(() => {
           :images="['/images/product-02.webp', '/images/product-01.webp', '/images/product-02.webp', '/images/product-03.webp']"
           name="штаны 010"
           :price="33000"
-          link="/"
+          link="/product/1"
         />
       </div>
       <div class="index-catalog-section__grid-item">
@@ -118,7 +99,7 @@ onUnmounted(() => {
           :images="['/images/product-03.webp', '/images/product-02.webp', '/images/product-01.webp', '/images/product-02.webp', '/images/product-03.webp']"
           name="штаны 010"
           :price="33000"
-          link="/"
+          link="/product/1"
         />
       </div>
     </div>

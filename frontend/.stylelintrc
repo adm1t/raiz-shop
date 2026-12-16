@@ -88,7 +88,7 @@
         ]
       }
     ],
-    "declaration-no-important": true,
+    "declaration-no-important": null,
     "no-descending-specificity": null,
     "value-no-vendor-prefix": true,
     "selector-no-vendor-prefix": true,

@@ -111,6 +111,7 @@ const onTouchStart = () => {
     }
 
     &__icon {
+      display: flex;
       flex-shrink: 0;
       font-size: var(--ui-button-icon-custom-size, var(--ui-button-icon-size, #{rem(24)}));
     }
