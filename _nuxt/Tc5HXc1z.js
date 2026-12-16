@@ -1,0 +1,1 @@
+import{L as e,f as t}from"./ChbyBQ9v.js";import{t as n}from"./BDNMzG2s.js";var r={},i={class:``};function a(n,r){return e(),t(`div`,i)}var o=n(r,[[`render`,a]]);export{o as default};
