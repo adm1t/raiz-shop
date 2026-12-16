@@ -6,21 +6,28 @@ on:
       - main
     paths:
       - 'frontend/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '22.14.0'
+          node-version: '26.15.0'
+          cache: 'yarn'
+          cache-dependency-path: frontend/yarn.lock
 
       - name: Install dependencies
-        run: yarn
+        run: yarn install --frozen-lockfile
         working-directory: ./frontend
 
       - name: Build project
@@ -30,7 +37,7 @@ jobs:
           NUXT_APP_BASE_URL: '/raiz-shop/'
 
       - name: Deploy to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@v4.4.3
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
           folder: frontend/dist
